@@ -23,6 +23,9 @@ export const Route = createFileRoute("/book-thanks")({
 
 const TTL_MS = 6 * 60 * 60 * 1000;
 
+/** פעולת ההמרה "רכישה" בחשבון Google Ads של קשר של תפילין */
+const ADS_PURCHASE_SEND_TO = "AW-18501690637/S7YeCIyi4JYdEI3KpfZE";
+
 function BookThanksPage() {
   useEffect(() => {
     try {
@@ -39,6 +42,18 @@ function BookThanksPage() {
         bundle: c.quantity,
         payment_verified: false,
       });
+      // המרת "רכישה" ב-Google Ads. נשלחת רק לגולש שהסכים למדידת מודעות
+      // (__adsCfg נקבע ב-__adsOn ב-__root.tsx), בלי פרטים מזהים.
+      // transaction_id מונע ספירה כפולה אם אותה הזמנה מדווחת שוב.
+      const w = window as unknown as { __adsCfg?: number; gtag?: (...a: unknown[]) => void };
+      if (w.__adsCfg && typeof w.gtag === "function") {
+        w.gtag("event", "conversion", {
+          send_to: ADS_PURCHASE_SEND_TO,
+          value: c.total,
+          currency: "ILS",
+          transaction_id: `book-${c.at}`,
+        });
+      }
     } catch {
       /* מדידה לא מפילה את הדף */
     }
