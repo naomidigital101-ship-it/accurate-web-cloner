@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Quote = {
   text: string;
@@ -94,6 +94,35 @@ function Chevron({ dir }: { dir: "next" | "prev" }) {
   );
 }
 
+/**
+ * הטקסט נחתך אחרי 12 שורות (line-clamp). כשהוא באמת ארוך מזה מוצג כפתור
+ * "להמשך קריאה" שפותח את כל ההודעה בתוך הכרטיס, ולחיצה נוספת מקפלת חזרה.
+ * המדידה רצה אחרי הטעינה, כי רק בדפדפן אפשר לדעת אם הטקסט נחתך.
+ */
+function QuoteText({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [clipped, setClipped] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => { if (!el.classList.contains("is-open")) setClipped(el.scrollHeight > el.clientHeight + 2); };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  return (
+    <>
+      <p ref={ref} className={`qc-text${open ? " is-open" : ""}`}>{text}</p>
+      {(clipped || open) && (
+        <button type="button" className="qc-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? "סגירה" : "להמשך קריאה"}
+        </button>
+      )}
+    </>
+  );
+}
+
 export function PressSection() {
   const [start, setStart] = useState(0);
   const n = quotes.length;
@@ -112,7 +141,7 @@ export function PressSection() {
             {q.img && <span className="qc-img" style={{ backgroundImage: `url('${q.img}')` }} />}
             <span className="qc-letter" role="img" aria-label={`תמונה מלווה לציטוט של ${q.name}`} style={{ backgroundImage: `url("${letterImageFor(q, i)}")` }} />
             <div className="qc-body">
-              {q.text && <p className="qc-text">{q.text}</p>}
+              {q.text && <QuoteText text={q.text} />}
               <div className="qc-meta">
                 <span>{q.name}</span>
                 {q.city && <span>{q.city}</span>}

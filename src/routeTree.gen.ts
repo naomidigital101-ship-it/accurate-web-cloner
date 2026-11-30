@@ -33,6 +33,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as TefilinSlugRouteImport } from './routes/tefilin.$slug'
+import { Route as GiveThanksRouteImport } from './routes/give_.thanks'
 import { Route as EnTheTefillinTieInitiativeRouteImport } from './routes/en.the-tefillin-tie-initiative'
 import { Route as EnThankYouLettersRouteImport } from './routes/en.thank-you-letters'
 import { Route as EnTermsRouteImport } from './routes/en.terms'
@@ -44,6 +45,7 @@ import { Route as EnRabbisAgreementsRouteImport } from './routes/en.rabbis-agree
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
 import { Route as EnArticlesInTheMediaRouteImport } from './routes/en.articles-in-the-media'
 import { Route as EnAccessibilityRouteImport } from './routes/en.accessibility'
+import { Route as DonateThanksRouteImport } from './routes/donate_.thanks'
 import { Route as ApiGrowWebhookRouteImport } from './routes/api.grow-webhook'
 import { Route as AdminThankYouLettersRouteImport } from './routes/admin.thank-you-letters'
 import { Route as AdminStoriesRouteImport } from './routes/admin.stories'
@@ -184,6 +186,11 @@ const TefilinSlugRoute = TefilinSlugRouteImport.update({
   path: '/tefilin/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiveThanksRoute = GiveThanksRouteImport.update({
+  id: '/give_/thanks',
+  path: '/give/thanks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnTheTefillinTieInitiativeRoute =
   EnTheTefillinTieInitiativeRouteImport.update({
     id: '/the-tefillin-tie-initiative',
@@ -240,6 +247,11 @@ const EnAccessibilityRoute = EnAccessibilityRouteImport.update({
   id: '/accessibility',
   path: '/accessibility',
   getParentRoute: () => EnRoute,
+} as any)
+const DonateThanksRoute = DonateThanksRouteImport.update({
+  id: '/donate_/thanks',
+  path: '/donate/thanks',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGrowWebhookRoute = ApiGrowWebhookRouteImport.update({
   id: '/api/grow-webhook',
@@ -359,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/admin/stories': typeof AdminStoriesRoute
   '/admin/thank-you-letters': typeof AdminThankYouLettersRoute
   '/api/grow-webhook': typeof ApiGrowWebhookRoute
+  '/donate/thanks': typeof DonateThanksRoute
   '/en/accessibility': typeof EnAccessibilityRoute
   '/en/articles-in-the-media': typeof EnArticlesInTheMediaRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -370,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/en/terms': typeof EnTermsRoute
   '/en/thank-you-letters': typeof EnThankYouLettersRoute
   '/en/the-tefillin-tie-initiative': typeof EnTheTefillinTieInitiativeRoute
+  '/give/thanks': typeof GiveThanksRoute
   '/tefilin/$slug': typeof TefilinSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/en/': typeof EnIndexRoute
@@ -410,6 +424,7 @@ export interface FileRoutesByTo {
   '/admin/stories': typeof AdminStoriesRoute
   '/admin/thank-you-letters': typeof AdminThankYouLettersRoute
   '/api/grow-webhook': typeof ApiGrowWebhookRoute
+  '/donate/thanks': typeof DonateThanksRoute
   '/en/accessibility': typeof EnAccessibilityRoute
   '/en/articles-in-the-media': typeof EnArticlesInTheMediaRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -421,6 +436,7 @@ export interface FileRoutesByTo {
   '/en/terms': typeof EnTermsRoute
   '/en/thank-you-letters': typeof EnThankYouLettersRoute
   '/en/the-tefillin-tie-initiative': typeof EnTheTefillinTieInitiativeRoute
+  '/give/thanks': typeof GiveThanksRoute
   '/tefilin/$slug': typeof TefilinSlugRoute
   '/admin': typeof AdminIndexRoute
   '/en': typeof EnIndexRoute
@@ -464,6 +480,7 @@ export interface FileRoutesById {
   '/admin/stories': typeof AdminStoriesRoute
   '/admin/thank-you-letters': typeof AdminThankYouLettersRoute
   '/api/grow-webhook': typeof ApiGrowWebhookRoute
+  '/donate_/thanks': typeof DonateThanksRoute
   '/en/accessibility': typeof EnAccessibilityRoute
   '/en/articles-in-the-media': typeof EnArticlesInTheMediaRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -475,6 +492,7 @@ export interface FileRoutesById {
   '/en/terms': typeof EnTermsRoute
   '/en/thank-you-letters': typeof EnThankYouLettersRoute
   '/en/the-tefillin-tie-initiative': typeof EnTheTefillinTieInitiativeRoute
+  '/give_/thanks': typeof GiveThanksRoute
   '/tefilin/$slug': typeof TefilinSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/en/': typeof EnIndexRoute
@@ -519,6 +537,7 @@ export interface FileRouteTypes {
     | '/admin/stories'
     | '/admin/thank-you-letters'
     | '/api/grow-webhook'
+    | '/donate/thanks'
     | '/en/accessibility'
     | '/en/articles-in-the-media'
     | '/en/privacy'
@@ -530,6 +549,7 @@ export interface FileRouteTypes {
     | '/en/terms'
     | '/en/thank-you-letters'
     | '/en/the-tefillin-tie-initiative'
+    | '/give/thanks'
     | '/tefilin/$slug'
     | '/admin/'
     | '/en/'
@@ -570,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin/stories'
     | '/admin/thank-you-letters'
     | '/api/grow-webhook'
+    | '/donate/thanks'
     | '/en/accessibility'
     | '/en/articles-in-the-media'
     | '/en/privacy'
@@ -581,6 +602,7 @@ export interface FileRouteTypes {
     | '/en/terms'
     | '/en/thank-you-letters'
     | '/en/the-tefillin-tie-initiative'
+    | '/give/thanks'
     | '/tefilin/$slug'
     | '/admin'
     | '/en'
@@ -623,6 +645,7 @@ export interface FileRouteTypes {
     | '/admin/stories'
     | '/admin/thank-you-letters'
     | '/api/grow-webhook'
+    | '/donate_/thanks'
     | '/en/accessibility'
     | '/en/articles-in-the-media'
     | '/en/privacy'
@@ -634,6 +657,7 @@ export interface FileRouteTypes {
     | '/en/terms'
     | '/en/thank-you-letters'
     | '/en/the-tefillin-tie-initiative'
+    | '/give_/thanks'
     | '/tefilin/$slug'
     | '/admin/'
     | '/en/'
@@ -663,6 +687,8 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   Char1502Char1499Char1514Char1489Char1497Char1514Char1493Char1491Char1492Route: typeof Char1502Char1499Char1514Char1489Char1497Char1514Char1493Char1491Char1492Route
   ApiGrowWebhookRoute: typeof ApiGrowWebhookRoute
+  DonateThanksRoute: typeof DonateThanksRoute
+  GiveThanksRoute: typeof GiveThanksRoute
   TefilinSlugRoute: typeof TefilinSlugRoute
 }
 
@@ -836,6 +862,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TefilinSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/give_/thanks': {
+      id: '/give_/thanks'
+      path: '/give/thanks'
+      fullPath: '/give/thanks'
+      preLoaderRoute: typeof GiveThanksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/the-tefillin-tie-initiative': {
       id: '/en/the-tefillin-tie-initiative'
       path: '/the-tefillin-tie-initiative'
@@ -912,6 +945,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/en/accessibility'
       preLoaderRoute: typeof EnAccessibilityRouteImport
       parentRoute: typeof EnRoute
+    }
+    '/donate_/thanks': {
+      id: '/donate_/thanks'
+      path: '/donate/thanks'
+      fullPath: '/donate/thanks'
+      preLoaderRoute: typeof DonateThanksRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/grow-webhook': {
       id: '/api/grow-webhook'
@@ -1124,6 +1164,8 @@ const rootRouteChildren: RootRouteChildren = {
   Char1502Char1499Char1514Char1489Char1497Char1514Char1493Char1491Char1492Route:
     Char1502Char1499Char1514Char1489Char1497Char1514Char1493Char1491Char1492Route,
   ApiGrowWebhookRoute: ApiGrowWebhookRoute,
+  DonateThanksRoute: DonateThanksRoute,
+  GiveThanksRoute: GiveThanksRoute,
   TefilinSlugRoute: TefilinSlugRoute,
 }
 export const routeTree = rootRouteImport

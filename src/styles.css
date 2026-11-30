@@ -840,7 +840,7 @@
 
 /* Stories */
 .initiative-feature { display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden; background: #edf7fb; border-radius: 20px; margin-bottom: 56px; scroll-margin-top: 110px; }
-.initiative-feature-photo { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+.initiative-feature-photo { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; border-radius: 20px; }
 .initiative-feature-copy { padding: 32px 36px; align-self: center; }
 .initiative-feature-source { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #2d2e83; font-size: 16px; }
 .initiative-feature-source img { width: 100px; height: 48px; object-fit: contain; }
@@ -851,7 +851,7 @@
 .initiative-feature-link:focus-visible { outline: 3px solid #2d2e83; outline-offset: 4px; }
 @media (max-width: 767px) {
   .initiative-feature { grid-template-columns: 1fr; margin-bottom: 36px; border-radius: 16px; }
-  .initiative-feature-photo { min-height: 0; height: auto; aspect-ratio: 730 / 500; }
+  .initiative-feature-photo { min-height: 0; height: auto; aspect-ratio: 730 / 500; border-radius: 16px; }
   .initiative-feature-copy { padding: 22px; }
   .initiative-feature h2 { font-size: 30px; }
   .initiative-feature p { font-size: 17px; }
@@ -1137,6 +1137,9 @@
   overflow: hidden;
 }
 @media (max-width: 767px) { .qc-text { font-size: 18px; line-height: 1.4em; } }
+/* כרטיס תודה שנחתך: "להמשך קריאה" פותח את כל הטקסט במקום */
+.qc-text.is-open { -webkit-line-clamp: unset; max-height: none; overflow: visible; }
+.qc-toggle { align-self: flex-start; background: none; border: 0; padding: 0; font-family: "Maadim", "Maadim OS", sans-serif; font-size: 16px; font-weight: 700; color: #2d2e83; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .qc-meta {
   display: flex;
   flex-direction: row;
@@ -1905,7 +1908,7 @@
 .doc-card-role {
   grid-column: 2; grid-row: 3; align-self: start;
   font-family: "Maadim", "Maadim OS", sans-serif;
-  font-size: 14px; font-weight: 400; line-height: 1.2em;
+  font-size: 16px; font-weight: 500; line-height: 1.2em;
   color: #2d2e83; margin: 0;
 }
 
@@ -3441,3 +3444,7 @@ html.a11y-hc-light body :is(section, div, article, header, footer, main, aside):
     .kb-shop-title { font-size: 32px; }
   }
 }
+
+/* עמודי תודה: /give/thanks, /donate/thanks */
+.thanks-back { text-align: center; margin: 24px 0 48px; }
+.thanks-back .e-btn-step { display: inline-block; width: auto; padding-inline: 40px; text-decoration: none; }

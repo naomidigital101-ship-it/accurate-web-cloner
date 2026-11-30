@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { leadSource } from "@/lib/lead-source";
 
 import { submitLead } from "@/lib/api/leads.functions";
@@ -205,6 +206,7 @@ export function DonateForm({ onSent }: { onSent?: () => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const { values, capture } = useMultiStepValues();
   const onStart = useFormStart("donate", "he");
+  const navigate = useNavigate();
 
   const go = (n: number) => {
     capture(formRef.current);
@@ -235,6 +237,8 @@ export function DonateForm({ onSent }: { onSent?: () => void }) {
           trackLead("tefillin_donation", { lead_type: "donate", lang: "he", value: 1, currency: "ILS" });
           setSent(true);
           onSent?.();
+          // מסמך הלקוח 12.11.2026: בסוף מסירת תפילין עוברים לעמוד "תודה רבה על תרומתכם"
+          void navigate({ to: "/give/thanks" });
         } catch {
           track("form_error", { form_type: "donate", lang: "he" });
           setErr("השליחה נכשלה. אפשר לנסות שוב או להתקשר 054-6713966.");
@@ -285,7 +289,7 @@ export function FormTabsSection() {
           className={`form-tab${tab === "request" ? " is-active" : ""}`}
           onClick={() => setTab("request")}
         >
-          מתעניין בתפילין
+          לבקשת תפילין
         </button>
         <button
           type="button"
@@ -295,7 +299,7 @@ export function FormTabsSection() {
           className={`form-tab${tab === "donate" ? " is-active" : ""}`}
           onClick={() => setTab("donate")}
         >
-          לתרומת תפילין
+          למסירת תפילין
         </button>
       </div>
 

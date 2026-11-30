@@ -22,7 +22,7 @@ export const Route = createFileRoute("/give")({
 function GivePage() {
   const [sent, setSent] = useState(false);
   return (
-    <PageShell title="מסירת/תרומת תפילין">
+    <PageShell title="מסירת תפילין">
       <div className="formpage-wrap">
         <div className="form-card">
           <h2 className="form-card-title">יש לך תפילין מיותרות?</h2>

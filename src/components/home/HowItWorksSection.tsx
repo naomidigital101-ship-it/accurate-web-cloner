@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     title: "אוספים",
-    text: "אוספים את התפילין מבית התורם או על ידי הבאת התפילין לנקודת איסוף.",
+    text: "את התפילין מבית התורם או על ידי הבאת התפילין לנקודת איסוף.",
     img: "/wp/img/AdobeStock_229166376-min.webp",
   },
   {
@@ -18,7 +18,7 @@ const steps = [
   },
   {
     title: "מחלקים",
-    text: "את התפלין, ומביאים עד לבית המבקש, או לנקודת החלוקה, בתיאום מראש.",
+    text: "את התפילין, ומביאים עד לבית המבקש, או לנקודת החלוקה, בתיאום מראש.",
     img: "/wp/img/cropped-hand-wrapped-tefillin-min.webp",
   },
 ];
