@@ -190,7 +190,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 name: "הרב עמיחי איל",
                 jobTitle: "מייסד ויו\"ר עמותת אור חדש",
               },
-              sameAs: ["https://www.facebook.com/keshersheltfilin"],
+              sameAs: [
+                "https://www.facebook.com/keshersheltfilin",
+                "https://www.guidestar.org.il/organization/580703965",
+              ],
               contactPoint: [
                 {
                   "@type": "ContactPoint",

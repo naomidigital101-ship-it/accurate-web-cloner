@@ -10,24 +10,18 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { track } from "@/lib/analytics";
 import bookCss from "@/book.css?url";
 
+const BOOK_TITLE = "קשר של תפילין - הספר של הרב עמיחי איל | 23 סיפורים מהחיים";
+const BOOK_DESC =
+  "23 סיפורים אמיתיים של אנשים שהתחילו להניח תפילין, בבית, בצבא ובטיול. ספר בכריכה רכה, 184 עמודים, מאת הרב עמיחי איל ושמעון חי בן-שחר. הזמנה ישירה מעמותת אור חדש.";
+
 export const Route = createFileRoute("/book")({
   head: () => ({
     meta: [
-      { title: "קשר של תפילין — הספר של הרב עמיחי איל" },
-      {
-        name: "description",
-        content:
-          "23 סיפורים מהחיים על הנחת תפילין והתחלה של קשר. הכירו את הספר של הרב עמיחי איל וקראו קטע מתוכו.",
-      },
+      { title: BOOK_TITLE },
+      { name: "description", content: BOOK_DESC },
       { name: "robots", content: "index, follow" },
-      {
-        property: "og:title",
-        content: "קשר של תפילין — הספר של הרב עמיחי איל",
-      },
-      {
-        property: "og:description",
-        content: "23 סיפורים מהחיים על הנחת תפילין והתחלה של קשר.",
-      },
+      { property: "og:title", content: BOOK_TITLE },
+      { property: "og:description", content: BOOK_DESC },
       { property: "og:image", content: `${SITE_URL}/book/kesher-cover.jpeg` },
       { property: "og:image:width", content: "1021" },
       { property: "og:image:height", content: "1600" },
@@ -116,20 +110,56 @@ export function BookPage() {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
+              // Book + Product עם Offer: בלי מחיר בסכמה גוגל לא מציג מחיר בתוצאה,
+              // ומנועי AI ממשיכים לצטט את המחיר הישן. המחיר נלקח מ-bundles, מקור אחד.
+              // sku זהה למזהה המוצר ב-Merchant Center.
               __html: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "Book",
+                "@type": ["Book", "Product"],
+                "@id": `${SITE_URL}/book#book`,
                 name: "קשר של תפילין",
                 author: [
-                  { "@type": "Person", name: "הרב עמיחי איל" },
+                  { "@type": "Person", "@id": `${SITE_URL}/#founder`, name: "הרב עמיחי איל" },
                   { "@type": "Person", name: "שמעון חי בן־שחר" },
                 ],
+                publisher: { "@id": `${SITE_URL}/#org` },
                 inLanguage: "he",
                 numberOfPages: 184,
                 bookFormat: "https://schema.org/Paperback",
                 description: "23 סיפורים מהחיים על הנחת תפילין והתחלה של קשר.",
                 image: `${SITE_URL}/book/kesher-cover.jpeg`,
                 url: `${SITE_URL}/book`,
+                sku: "kesher-book-single",
+                brand: { "@type": "Brand", name: "קשר של תפילין" },
+                offers: {
+                  "@type": "Offer",
+                  price: bundles[0]!.price,
+                  priceCurrency: "ILS",
+                  availability: "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  url: `${SITE_URL}/book`,
+                  seller: { "@id": `${SITE_URL}/#org` },
+                  shippingDetails: {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: { "@type": "MonetaryAmount", value: 35, currency: "ILS" },
+                    shippingDestination: { "@type": "DefinedRegion", addressCountry: "IL" },
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      // "במשלוח עד הבית הספר מגיע תוך עד 8 ימי עסקים" (דף התודה)
+                      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+                      transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 8, unitCode: "DAY" },
+                    },
+                  },
+                  // לפי "מדיניות ביטול עסקת מכר מרחוק" בעמוד: 14 יום, החזרה על חשבון הקונה
+                  hasMerchantReturnPolicy: {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: "IL",
+                    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    merchantReturnDays: 14,
+                    returnMethod: "https://schema.org/ReturnByMail",
+                    returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+                  },
+                },
               }),
             }}
           />

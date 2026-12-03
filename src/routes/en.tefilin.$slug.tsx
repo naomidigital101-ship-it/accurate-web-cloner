@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { StoryShell } from "@/components/StoryShell";
+import { StoryShell, pickRelated } from "@/components/StoryShell";
 import { PageShell } from "@/components/PageShell";
 import { enStories } from "@/data/en-stories";
 import { readStories, type DbStory } from "@/lib/content";
@@ -125,6 +125,7 @@ function StoryPage() {
       paragraphs={story.paragraphs}
       prev={prev ? { slug: prev.slug, title: prev.title } : undefined}
       next={next ? { slug: next.slug, title: next.title } : undefined}
+      related={pickRelated(list, idx)}
     />
   );
 }

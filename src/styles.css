@@ -3441,3 +3441,15 @@ html.a11y-hc-light body :is(section, div, article, header, footer, main, aside):
     .kb-shop-title { font-size: 32px; }
   }
 }
+
+/* סיפורים נוספים + קישור לספר בסוף כל סיפור (קישור פנימי) */
+.story-more { border-top: 1px solid #d8e2ec; padding: 36px 20px 8px; }
+.story-more-inner { max-width: 1180px; margin: 0 auto; }
+.story-more-title { font-family: "Maadim", "Maadim OS", sans-serif; color: #2d2e83; font-size: 24px; line-height: 1.2em; margin: 0 0 16px; }
+.story-more-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
+.story-more-link { display: block; color: #2d2e83; font-size: 17px; line-height: 1.35em; text-decoration: none; border-bottom: 1px solid #e7edf3; padding: 8px 0; }
+.story-more-link:hover, .story-more-link:focus-visible { color: #009fe3; }
+.story-more-book { margin: 22px 0 0; }
+.story-more-book-link { display: inline-block; font-family: "Maadim", "Maadim OS", sans-serif; font-size: 18px; color: #fff; background: #2d2e83; border-radius: 999px; padding: 10px 22px; text-decoration: none; }
+.story-more-book-link:hover, .story-more-book-link:focus-visible { background: #009fe3; }
+@media (max-width: 767px) { .story-more-title { font-size: 20px; } .story-more { padding-top: 28px; } }

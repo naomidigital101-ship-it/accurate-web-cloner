@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
-import { StoryShell } from "@/components/StoryShell";
+import { StoryShell, pickRelated } from "@/components/StoryShell";
 import { stories } from "@/data/stories";
 import { readStories, type DbStory } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
@@ -21,7 +21,12 @@ export const Route = createFileRoute("/tefilin/$slug")({
     const url = `${SITE_URL}/tefilin/${slug}`;
     // צירוף פסקאות עד שמגיעים לאורך שמיצג משהו: פסקה ראשונה שהיא רק "שלום הרב,"
     // יצרה תיאור בן 15 תווים שלא אומר לגוגל ולא לגולש שום דבר.
-    const desc = buildDesc(story.paragraphs, story.title);
+    // סיפור בלי פסקאות (מכתב תודה קצר) לוקח את התיאור מהמכתב עצמו, ולא מהכותרת:
+    // תיאור שזהה לכותרת ("ד' ממושב חבר") לא אומר לגוגל כלום
+    const desc = buildDesc(
+      story.paragraphs?.length ? story.paragraphs : [story.subtitle],
+      story.title,
+    );
     const title = `${story.title.slice(0, 55)} | קשר של תפילין`;
     const image = story.img?.startsWith("http") ? story.img : `${SITE_URL}${story.img}`;
     return {
@@ -141,6 +146,7 @@ function StoryPage() {
       paragraphs={story.paragraphs}
       prev={prev ? { slug: prev.slug, title: prev.title } : undefined}
       next={next ? { slug: next.slug, title: next.title } : undefined}
+      related={pickRelated(list, idx)}
     />
   );
 }

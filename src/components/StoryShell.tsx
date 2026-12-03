@@ -8,6 +8,20 @@ import { track } from "@/lib/analytics";
 
 type NavItem = { slug: string; title: string };
 
+/**
+ * 6 סיפורים לבלוק "סיפורים נוספים": אלה שאחרי הקודם/הבא, במעגל.
+ * קבוע לכל סיפור (בלי אקראיות), כך שגוגל רואה את אותם קישורים בכל סריקה,
+ * וכל סיפור מקבל 6 קישורים נכנסים נוספים במקום 2-3.
+ */
+export function pickRelated<T extends NavItem>(list: T[], idx: number, n = 6): NavItem[] {
+  const out: NavItem[] = [];
+  for (let k = 2; k < list.length - 1 && out.length < n; k++) {
+    const s = list[(idx + k) % list.length];
+    out.push({ slug: s.slug, title: s.title });
+  }
+  return out;
+}
+
 export type StoryShellProps = {
   title: string;
   subtitle?: string;
@@ -18,6 +32,8 @@ export type StoryShellProps = {
   paragraphs: string[];
   prev?: NavItem;
   next?: NavItem;
+  /** סיפורים נוספים לקישור פנימי. בלי זה כל סיפור מקבל קישור רק מהשכנים שלו */
+  related?: NavItem[];
   en?: boolean;
 };
 
@@ -31,6 +47,7 @@ export function StoryShell({
   paragraphs,
   prev,
   next,
+  related = [],
   en = false,
 }: StoryShellProps) {
   const linkTo = en ? "/en/tefilin/$slug" : "/tefilin/$slug";
@@ -90,6 +107,38 @@ export function StoryShell({
             {extraImg && <img src={extraImg} alt={title} className="story-extra-img" loading="lazy" decoding="async" />}
           </article>
         </div>
+
+        {(related.length > 0 || !en) && (
+          <section className="story-more" aria-labelledby={related.length > 0 ? "story-more-title" : undefined}>
+            <div className="story-more-inner">
+              {related.length > 0 && (
+                <>
+                  <h2 id="story-more-title" className="story-more-title">
+                    {en
+                      ? "More stories of people who received tefillin through the initiative"
+                      : "סיפורים נוספים של אנשים שקיבלו תפילין מהמיזם"}
+                  </h2>
+                  <ul className="story-more-list">
+                    {related.map((r) => (
+                      <li key={r.slug}>
+                        <Link to={linkTo} params={{ slug: r.slug }} className="story-more-link">
+                          {r.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {!en && (
+                <p className="story-more-book">
+                  <Link to="/book" className="story-more-book-link">
+                    23 סיפורים כאלה נאספו בספר "קשר של תפילין"
+                  </Link>
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
         <nav className="story-nav-bar" aria-label={en ? "Story navigation" : "ניווט בין סיפורים"}>
           <div className="story-nav-inner">
