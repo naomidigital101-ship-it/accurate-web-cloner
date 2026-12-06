@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -21,6 +21,7 @@ export type Database = {
           t: string | null
           v: string | null
         }
+        ComputedFields: never
         Insert: {
           c?: string | null
           id?: string | null
@@ -42,6 +43,7 @@ export type Database = {
           note: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -53,6 +55,64 @@ export type Database = {
           email?: string
           note?: string | null
           role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: []
+      }
+      book_orders: {
+        Row: {
+          address: string
+          amount_agorot: number
+          delivery_revision: number
+          description: string
+          email: string
+          fulfillment: string
+          full_name: string
+          id: string
+          payment_method: string
+          phone: string
+          products: NonNullable<Json>
+          provider_payment_date: string
+          provider_transaction_id: string
+          received_at: string
+          shipping_agorot: number | null
+          shipping_method: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          amount_agorot: number
+          delivery_revision?: number
+          description?: string
+          email?: string
+          fulfillment?: string
+          full_name?: string
+          id?: string
+          payment_method?: string
+          phone?: string
+          products?: NonNullable<Json>
+          provider_payment_date?: string
+          provider_transaction_id: string
+          received_at?: string
+          shipping_agorot?: number | null
+          shipping_method?: string
+        }
+        Update: {
+          address?: string
+          amount_agorot?: number
+          delivery_revision?: number
+          description?: string
+          email?: string
+          fulfillment?: string
+          full_name?: string
+          id?: string
+          payment_method?: string
+          phone?: string
+          products?: NonNullable<Json>
+          provider_payment_date?: string
+          provider_transaction_id?: string
+          received_at?: string
+          shipping_agorot?: number | null
+          shipping_method?: string
         }
         Relationships: []
       }
@@ -71,6 +131,7 @@ export type Database = {
           valid_from: string | null
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -112,6 +173,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -144,6 +206,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -161,6 +224,46 @@ export type Database = {
           status?: string
           updated_at?: string
           url?: string
+        }
+        Relationships: []
+      }
+      grow_webhook_events: {
+        Row: {
+          client_ip: string | null
+          content_type: string | null
+          diagnostics: Json | null
+          id: string
+          outcome: string
+          payload: Json | null
+          received_at: string
+          request_id: string
+          transaction_id: string | null
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          client_ip?: string | null
+          content_type?: string | null
+          diagnostics?: Json | null
+          id?: string
+          outcome: string
+          payload?: Json | null
+          received_at?: string
+          request_id: string
+          transaction_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          client_ip?: string | null
+          content_type?: string | null
+          diagnostics?: Json | null
+          id?: string
+          outcome?: string
+          payload?: Json | null
+          received_at?: string
+          request_id?: string
+          transaction_id?: string | null
+          user_agent?: string | null
         }
         Relationships: []
       }
@@ -193,7 +296,9 @@ export type Database = {
           target: string | null
           updated_at: string
           user_agent: string | null
+          move_lead_json: Json | null
         }
+        ComputedFields: "move_lead_json"
         Insert: {
           address?: string | null
           city?: string | null
@@ -213,7 +318,7 @@ export type Database = {
           legacy_id?: string | null
           notes?: string | null
           phone?: string | null
-          phone_key?: string | null
+          phone_key?: never
           referer?: string | null
           referer_url?: string | null
           source?: string
@@ -242,7 +347,7 @@ export type Database = {
           legacy_id?: string | null
           notes?: string | null
           phone?: string | null
-          phone_key?: string | null
+          phone_key?: never
           referer?: string | null
           referer_url?: string | null
           source?: string
@@ -263,6 +368,7 @@ export type Database = {
           stage: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -299,6 +405,7 @@ export type Database = {
           url: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -335,6 +442,41 @@ export type Database = {
         }
         Relationships: []
       }
+      move_bridge: {
+        Row: {
+          id: number
+          token_sha256: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          token_sha256: string
+        }
+        Update: {
+          id?: number
+          token_sha256?: string
+        }
+        Relationships: []
+      }
+      payment_webhook_config: {
+        Row: {
+          id: string
+          last_received_at: string | null
+          secret_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          last_received_at?: string | null
+          secret_hash: string
+        }
+        Update: {
+          id?: string
+          last_received_at?: string | null
+          secret_hash?: string
+        }
+        Relationships: []
+      }
       press_items: {
         Row: {
           created_at: string
@@ -351,6 +493,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           featured?: boolean
@@ -396,6 +539,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -438,6 +582,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           back_text?: string | null
           back_title?: string | null
@@ -480,6 +625,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           group_name?: string
           input_type?: string
@@ -522,6 +668,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           city?: string | null
@@ -578,6 +725,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -612,6 +760,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -639,6 +788,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -686,6 +836,7 @@ export type Database = {
           updated_at: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -697,8 +848,74 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_staff: { Args: never; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       lead_stats: { Args: { p_months?: number }; Returns: Json }
+      move_bridge_lead_counts: { Args: { p_token: string }; Returns: Json }
+      move_bridge_lead_stats: {
+        Args: { p_months?: number; p_token: string }
+        Returns: Json
+      }
+      move_bridge_lead_update: {
+        Args: {
+          p_id: string
+          p_status?: string
+          p_supplied?: boolean
+          p_token: string
+        }
+        Returns: undefined
+      }
+      move_bridge_leads: {
+        Args: {
+          p_kind?: string
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      move_bridge_ok: { Args: { p_token: string }; Returns: boolean }
+      move_bridge_order_update: {
+        Args: { p_fulfillment: string; p_id: string; p_token: string }
+        Returns: undefined
+      }
+      move_bridge_orders: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      move_bridge_timeline: { Args: { p_token: string }; Returns: Json }
+      move_bridge_timeline_delete: {
+        Args: { p_id: string; p_token: string }
+        Returns: undefined
+      }
+      move_bridge_timeline_save: {
+        Args: {
+          p_category: string
+          p_event_date: string
+          p_id: string
+          p_note: string
+          p_title: string
+          p_token: string
+        }
+        Returns: string
+      }
+      move_lead_json: {
+        Args: {
+          l: Omit<
+            Database["public"]["Tables"]["leads"]["Row"],
+            Database["public"]["Tables"]["leads"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      record_grow_order: { Args: { payment: Json }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "editor"
