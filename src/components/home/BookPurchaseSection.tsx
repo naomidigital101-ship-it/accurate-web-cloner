@@ -1,4 +1,5 @@
 import { track } from "@/lib/analytics";
+import { markCheckout } from "@/lib/book-checkout";
 
 const PURCHASE_ID = "kb-purchase";
 
@@ -55,8 +56,10 @@ export function BookPurchaseSection() {
                 href={o.href}
                 target="_blank"
                 rel="noopener"
-                onClick={() =>
-                  /* אותו אירוע כמו בעמודי הספר: לחיצה על הזמנה. התשלום עצמו קורה ב-Grow ולא נמדד כאן */
+                onClick={() => {
+                  // הסימון הזה מאפשר לדף התודה לספור את הרכישה אחרי החזרה מ-Grow
+                  markCheckout(o.quantity, Number(o.price));
+                  /* אותו אירוע כמו בעמודי הספר: לחיצה על הזמנה. התשלום עצמו קורה ב-Grow */
                   track("begin_checkout", {
                     page_type: "home",
                     location: "home_shop",
@@ -65,8 +68,8 @@ export function BookPurchaseSection() {
                     bundle: o.quantity,
                     transport_type: "beacon",
                     items: [{ item_id: `kesher-book-${o.quantity}`, item_name: `קשר של תפילין - ${["", "עותק אחד", "שני עותקים", "שלושה עותקים"][o.quantity]}`, price: Number(o.price), quantity: 1 }],
-                  })
-                }
+                  });
+                }}
                 aria-label={`לרכישה — ${o.name}, ${o.price} שקלים`}
               >
                 לרכישה

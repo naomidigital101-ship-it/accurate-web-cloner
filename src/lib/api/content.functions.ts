@@ -175,7 +175,11 @@ export const getSettings = createServerFn({ method: "GET" }).handler(async () =>
   const { data: rows } = await publicDb().from("site_settings").select("key,value");
   const out: Record<string, string> = {};
   for (const r of rows ?? []) {
-    if (r.key && !String(r.key).startsWith("__") && r.value) out[r.key as string] = r.value as string;
+    // כתובות ההתראות (book_order_notify_to, lead_notify_to) הן הגדרה פנימית של השרת.
+    // הערכים כאן נשלחים לדפדפן בכל עמוד, ועד 6.12.2026 המיילים האלה הופיעו ב-HTML של האתר.
+    if (r.key && !String(r.key).startsWith("__") && !String(r.key).endsWith("_notify_to") && r.value) {
+      out[r.key as string] = r.value as string;
+    }
   }
 
   /**

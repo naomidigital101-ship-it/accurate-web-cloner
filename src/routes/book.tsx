@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { Header } from "@/components/home/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { track } from "@/lib/analytics";
+import { markCheckout } from "@/lib/book-checkout";
 import bookCss from "@/book.css?url";
 
 const BOOK_TITLE = "קשר של תפילין - הספר של הרב עמיחי איל | 23 סיפורים מהחיים";
@@ -445,7 +446,8 @@ export function BookPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="kb-button"
-                    onClick={() =>
+                    onClick={() => {
+                      markCheckout(quantity, total, delivery);
                       track("begin_checkout", {
                         currency: "ILS",
                         value: total,
@@ -458,8 +460,8 @@ export function BookPage() {
                             price: bundle.price,
                           },
                         ],
-                      })
-                    }
+                      });
+                    }}
                   >
                     להזמנת הספר <ArrowLeft size={18} aria-hidden="true" />
                   </a>
@@ -712,7 +714,9 @@ export function BookPage() {
             className="kb-button"
             href={picked ? purchaseUrl : "#kb-order"}
             onClick={() => {
-              if (picked) track("begin_checkout", {
+              if (!picked) return;
+              markCheckout(quantity, total, delivery);
+              track("begin_checkout", {
                 currency: "ILS",
                 value: total,
                 page_type: "book_organic",
